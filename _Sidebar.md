@@ -1,3 +1,3 @@
 Pages
-* [Page2](https://github.com/basti-debug/pager/wiki/Pager-Software)
-* [Page3](https://github.com/basti-debug/pager/wiki/Pager-Wiki)
+* [Software for Pager](https://github.com/basti-debug/pager/wiki/Pager-Software)
+* [Client](https://github.com/basti-debug/pager/wiki/Pager-Wiki)
