@@ -1,5 +1,6 @@
 The [Software of the Pager](https://github.com/basti-debug/pager/blob/main/pager%20software/screen_pager/screen_pager.ino) is quite complex, but its easily expandable and customizable. 
 
+
 # Menu Switching
 
 The Menu Switching was one of the more complex things:
@@ -126,8 +127,25 @@ void rdBluetooth(){
     } 
 }
 ``` 
-This function automatically writes the incomming Bluetooth Data onto the receivedData Array
+This function automatically writes the incoming Bluetooth Data onto the receivedData Array
 
+
+#LORA
+
+The Lora implementation is not very complex: 
+
+Because our board connects the Serial2 of the ESP to the LORA module, we can talk to the line with these Simple Commands
+
+## Read Data LORA
+```cpp
+var = Serial2.read();
+```
+## Write Data LORA 
+```cpp
+void sendDataLORA(String data){ // send Data over LORA
+  Serial2.print(data);
+}
+```
 
 
 
