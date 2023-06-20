@@ -125,9 +125,9 @@ void rdBluetooth(){
       btdataIndex++;
     } 
 }
-
-This function automatically writes the incomming Bluetooth Data onto the receivedData Array
 ``` 
+This function automatically writes the incomming Bluetooth Data onto the receivedData Array
+
 
 
 
