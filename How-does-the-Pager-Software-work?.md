@@ -1,5 +1,6 @@
 The [Software of the Pager](https://github.com/basti-debug/pager/blob/main/pager%20software/screen_pager/screen_pager.ino) is quite complex, but its easily expandable and customizable. 
 
+# Menu Switching
 
 The Menu Switching was one of the more complex things:
 It uses one main function for every Page so: 
