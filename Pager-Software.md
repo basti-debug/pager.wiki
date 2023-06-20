@@ -2,9 +2,9 @@ With the pager it is possible to send data over LORA to another pager or get inc
 
 # How to Use the Pager:
 
-The Pager has 3 Pages which you can nicely can scroll threw with the **left **and **right buttons** on the board.
+The Pager has 3 Pages which you can nicely can scroll through with the **left **and **right buttons** on the board.
 You can select Items (like sending a message or changing a setting) with the **Enter button**
-and scroll threw vertically with the **Return button**.
+and scroll through vertically with the **Return button**.
 
 ## Home Page
 
@@ -32,3 +32,12 @@ As of Version v6 of the [Pagers Software](https://github.com/basti-debug/pager/b
 
 The Name of the Pager can be changed in the [Code](https://github.com/basti-debug/pager/blob/main/pager%20software/screen_pager/screen_pager.ino) on Line 136 ```String blname = "pager";``` 
 
+## Send Page
+
+The Send Page is located on the far left side, so use the Left Button to navigate to it.
+It Houses various predefined messages, which you will be able to change in the future with the help of the Windows App.
+You can cycle through the given messages with the **return button** and send the messages with the **enter button**.
+
+![image](https://github.com/basti-debug/pager/assets/84239503/fe667bb5-9a97-461d-9a49-8ea84c1621ea)
+
+The **ALERT message** will start a melody on the other pager (receiver) and illuminate a red LED, this can be acknowledged with the Button in the left top corner labelled _SWPOWER_. 
