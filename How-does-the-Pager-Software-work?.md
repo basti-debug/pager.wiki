@@ -13,6 +13,8 @@ for the Settings Menu Page, with the first 3 parameters corresponding to the 3 d
 ```cpp
 void sendpage(int cursor){..}
 ```
+
+
 with just the cursor 
 and:
 
@@ -21,4 +23,111 @@ void mainpage(bool read){..}
 ```
 
 with the parameter read, which is used in combination of the _SWPower_ Button to clear Messages and Alerts.
+
+
+## Button Input Handling
+
+The Button Input is handled the following:
+### left/right scrolling
+```cpp
+if (digitalRead(RIGHT_PIN) == LOW) {  // Scroll Right
+    if(selectedMenu >2){}
+    else{selectedMenu++;}
+  }
+
+  if(digitalRead(LEFT_PIN) == LOW){   // Scroll Left
+    if(selectedMenu < 0){}
+    else{selectedMenu--;}
+  }
+```
+
+### Enter Button
+
+```cpp
+ // Event when enter is pressed - so setting is changed 
+  if(digitalRead(ENTER_PIN) == LOW){ 
+    if(selectedMenu == 2){  // When Settings Menu selected
+      switch (sc){ // switch case where cursor is
+      case 1: // Cursor position 1 
+        e1++;
+        if (e1 == 2){e1 = 0;}
+      break;
+      case 2: // Cursor position 2
+        e2 ++;
+        if (e2 == 2){e2= 0;}
+      break;
+    }
+    }
+    if(selectedMenu == 0){  // When in send Menu
+    Serial.print("send");
+    Serial.print(cursor);
+      switch (cursor)
+      {
+      case 1:
+        sendDataLORA(msg1);
+        break;
+      case 2:
+        sendDataLORA(msg2);
+        break;	
+      case 3:
+        sendDataLORA(msg3);
+        break;
+      case 4: 
+        sendDataLORA(String(alertmacro));
+        break;
+      default:
+        break;
+      }
+    }
+
+```
+Here you can see that the action of the enter button depends on which page he is and which item is selected. 
+
+# Bluetooth
+
+for our Bluetooth usage we used 
+```cpp
+#include "BluetoothSerial.h" ```
+
+this made it fairly easy to use the Bluetooth Serial as it is implemented very easily: 
+```cpp
+// BLUETOOTH STATE HANDLER
+
+  if(e1 == 1){ // Bluetooth ON
+    SerialBT.begin(blname); // Start Bluetooth service
+    digitalWrite(bleLED, HIGH);
+    blstatus = 2; 
+  }
+  if(e1 == 0){ // Bluetooth off
+    SerialBT.end();
+    digitalWrite(bleLED, LOW);
+    blstatus = 3;
+  }
+```
+Messages are sent like this:
+```cpp
+BluetoothSerial SerialBT;
+
+SerialBT.println("HELLO");
+```
+and recived like this:
+```cpp
+btdata = SerialBT.read(); 
+```
+For reading the Bluetooth line I created the following function:
+```cpp
+void rdBluetooth(){
+    btdata = SerialBT.read(); 
+    Serial.println(btdata);
+    if (btdataIndex < MAX_DATA_LENGTH && isAscii(btdata)) {
+      Serial.println(btdata);
+      receivedData[btdataIndex] = btdata;
+      btdataIndex++;
+    } 
+}
+
+This function automatically writes the incomming Bluetooth Data onto the receivedData Array
+``` 
+
+
 
